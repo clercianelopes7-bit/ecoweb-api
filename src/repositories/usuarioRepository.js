@@ -4,7 +4,13 @@ const prisma = require("../prisma");
 // Cadastrar um usuário
 async function criarUsuario(dados) {
   return await prisma.usuario.create({
-    data: dados
+    data: dados,
+    select: {
+      id: true,
+      nome: true,
+      email: true,
+      tipo: true
+    }
   });
 }
 
