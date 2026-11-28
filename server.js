@@ -8,9 +8,19 @@ const acaoRoutes = require("./src/routes/acaoRoutes");
 
 const app = express();
 const PORT = 3000;
-app.use(cors({
-  origin: "http://localhost:5173"
-}));
+
+// Configuração do CORS para integração com o frontend
+const corsOptions = {
+  origin: [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+  ],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+};
+
+app.use(cors(corsOptions));
+
 
 // Permite receber dados em formato JSON
 app.use(express.json());
