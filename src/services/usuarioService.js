@@ -24,6 +24,11 @@ async function cadastrarUsuario(dados) {
     erro.status = 400;
     throw erro;
   }
+  if (Buffer.byteLength(senha, "utf8") > 72) {
+  const erro = new Error("A senha deve ter no máximo 72 bytes.");
+  erro.status = 400;
+  throw erro;
+}
 
   const emailNormalizado = email.trim().toLowerCase();
 
