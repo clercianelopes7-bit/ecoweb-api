@@ -1,10 +1,10 @@
-
 const express = require("express");
 const cors = require("cors");
 
 const usuarioRoutes = require("./src/routes/usuarioRoutes");
 const conteudoRoutes = require("./src/routes/conteudoRoutes");
 const acaoRoutes = require("./src/routes/acaoRoutes");
+const authRoutes = require("./src/routes/authRoutes");
 
 const app = express();
 const PORT = 3000;
@@ -21,7 +21,6 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
-
 // Permite receber dados em formato JSON
 app.use(express.json());
 
@@ -31,6 +30,9 @@ app.get("/", (req, res) => {
     mensagem: "EcoWeb API funcionando com sucesso!"
   });
 });
+
+// Rota de autenticação
+app.use("/api", authRoutes);
 
 // Rotas de usuários
 app.use("/api/usuarios", usuarioRoutes);
@@ -45,4 +47,3 @@ app.use("/api/acoes", acaoRoutes);
 app.listen(PORT, () => {
   console.log(`Servidor EcoWeb rodando em http://localhost:${PORT}`);
 });
-
