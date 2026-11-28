@@ -1,5 +1,5 @@
 
-const bcrypt = require("bcryptjs");
+const { gerarHashSenha } = require("../utils/senhaUtils");
 const prisma = require("../prisma");
 const usuarioRepository = require("../repositories/usuarioRepository");
 
@@ -37,7 +37,7 @@ async function cadastrarUsuario(dados) {
     throw erro;
   }
 
-  const senhaProtegida = await bcrypt.hash(senha, 10);
+  const senhaProtegida = await gerarHashSenha(senha);
 
   const usuario = await usuarioRepository.criarUsuario({
     nome: nome.trim(),
