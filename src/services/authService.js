@@ -1,32 +1,14 @@
 const prisma = require("../prisma");
 const { compararSenha } = require("../utils/senhaUtils");
+const { validarDadosLogin } = require("../utils/authValidator");
 
 async function autenticarUsuario(dados) {
-  const { email, senha } = dados || {};
-
-  // Validar os dados recebidos
-  if (
-    typeof email !== "string" ||
-    typeof senha !== "string" ||
-    !email.trim() ||
-    !senha
-  ) {
-    const erro = new Error("Email e senha são obrigatórios.");
-    erro.status = 400;
-    throw erro;
-  }
-
-  if (Buffer.byteLength(senha, "utf8") > 72) {
-    const erro = new Error("A senha deve ter no máximo 72 bytes.");
-    erro.status = 400;
-    throw erro;
-  }
-
-  const emailNormalizado = email.trim().toLowerCase();
+  // Validar e normalizar os dados de login
+  const { email, senha } = validarDadosLogin(dados);
 
   // Buscar o usuário pelo email
   const usuario = await prisma.usuario.findUnique({
-    where: { email: emailNormalizado }
+    where: { email }
   });
 
   // Verificar as credenciais
