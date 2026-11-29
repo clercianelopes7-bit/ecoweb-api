@@ -6,6 +6,11 @@ const conteudoRoutes = require("./src/routes/conteudoRoutes");
 const acaoRoutes = require("./src/routes/acaoRoutes");
 const authRoutes = require("./src/routes/authRoutes");
 
+const {
+  errorHandler,
+  rotaNaoEncontrada
+} = require("./src/middlewares/errorHandler");
+
 const app = express();
 const PORT = 3000;
 
@@ -42,6 +47,12 @@ app.use("/api/conteudos", conteudoRoutes);
 
 // Rotas de ações sustentáveis
 app.use("/api/acoes", acaoRoutes);
+
+// Tratamento de rotas inexistentes
+app.use(rotaNaoEncontrada);
+
+// Tratamento centralizado de erros
+app.use(errorHandler);
 
 // Inicia o servidor
 app.listen(PORT, () => {

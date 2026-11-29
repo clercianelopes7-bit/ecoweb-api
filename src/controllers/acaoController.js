@@ -1,8 +1,7 @@
-
 const acaoService = require("../services/acaoService");
 
 // Registrar uma ação sustentável
-async function cadastrar(req, res) {
+async function cadastrar(req, res, next) {
   try {
     const acao = await acaoService.cadastrarAcao(req.body);
 
@@ -11,28 +10,18 @@ async function cadastrar(req, res) {
       acao
     });
   } catch (erro) {
-    console.error("Erro ao registrar ação:", erro.message);
-
-    return res.status(erro.status || 500).json({
-      mensagem: erro.status
-        ? erro.message
-        : "Erro interno ao registrar ação sustentável."
-    });
+    return next(erro);
   }
 }
 
 // Listar as ações sustentáveis
-async function listar(req, res) {
+async function listar(req, res, next) {
   try {
     const acoes = await acaoService.listarAcoes();
 
     return res.status(200).json(acoes);
   } catch (erro) {
-    console.error("Erro ao listar ações:", erro.message);
-
-    return res.status(500).json({
-      mensagem: "Erro interno ao listar ações sustentáveis."
-    });
+    return next(erro);
   }
 }
 

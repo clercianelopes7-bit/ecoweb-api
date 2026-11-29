@@ -1,6 +1,6 @@
 const authService = require("../services/authService");
 
-async function login(req, res) {
+async function login(req, res, next) {
   try {
     const usuario = await authService.autenticarUsuario(req.body);
 
@@ -9,13 +9,7 @@ async function login(req, res) {
       usuario
     });
   } catch (erro) {
-    console.error("Erro no login:", erro.message);
-
-    return res.status(erro.status || 500).json({
-      mensagem: erro.status
-        ? erro.message
-        : "Erro interno ao realizar login."
-    });
+    return next(erro);
   }
 }
 
