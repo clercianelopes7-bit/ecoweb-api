@@ -1,4 +1,3 @@
-
 const prisma = require("../prisma");
 
 // Cadastrar um usuário
@@ -39,8 +38,23 @@ async function buscarUsuarioPorId(id) {
   });
 }
 
+// Buscar um usuário para autenticação
+async function buscarUsuarioParaAutenticacao(email) {
+  return await prisma.usuario.findUnique({
+    where: { email },
+    select: {
+      id: true,
+      nome: true,
+      email: true,
+      tipo: true,
+      senha: true
+    }
+  });
+}
+
 module.exports = {
   criarUsuario,
   listarUsuarios,
-  buscarUsuarioPorId
+  buscarUsuarioPorId,
+  buscarUsuarioParaAutenticacao
 };
