@@ -1,10 +1,10 @@
-
 const { gerarHashSenha } = require("../utils/senhaUtils");
+const { validarDadosLogin } = require("../utils/authValidator");
 const prisma = require("../prisma");
 const usuarioRepository = require("../repositories/usuarioRepository");
 
 async function cadastrarUsuario(dados) {
-  const { nome, email, senha } = dados;
+  const { nome, email, senha } = dados || {};
 
   if (
     typeof nome !== "string" ||
@@ -19,18 +19,11 @@ async function cadastrarUsuario(dados) {
     throw erro;
   }
 
-  if (senha.length < 8) {
-    const erro = new Error("A senha deve ter pelo menos 8 caracteres.");
-    erro.status = 400;
-    throw erro;
-  }
-  if (Buffer.byteLength(senha, "utf8") > 72) {
-  const erro = new Error("A senha deve ter no máximo 72 bytes.");
-  erro.status = 400;
-  throw erro;
-}
-
-  const emailNormalizado = email.trim().toLowerCase();
+  // Aplicar as mesmas validações utilizadas no login
+  const { email: emailNormalizado } = validarDadosLogin({
+    email,
+    senha
+  });
 
   const usuarioExistente = await prisma.usuario.findUnique({
     where: { email: emailNormalizado }
@@ -61,7 +54,6 @@ async function cadastrarUsuario(dados) {
 async function listarUsuarios() {
   return await usuarioRepository.listarUsuarios();
 }
-
 
 async function buscarUsuarioPorId(id) {
   const usuarioId = Number(id);
